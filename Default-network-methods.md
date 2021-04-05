@@ -50,7 +50,7 @@ end
 ```
 
 ## Methods
-### Кegistration
+### Registration
 **Simple registration:**
 ```lua
 snet.RegisterCallback(nethook_name, function(player, arguments...))
