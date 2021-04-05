@@ -78,8 +78,8 @@ Example:
 ```lua
 -- Client only
 snet.Callback('example_network_name', function(ply, ent, color)
-  -- Set the color for the entity on the client.
-  ent:SetColor(color)
+   -- Set the color for the entity on the client.
+   ent:SetColor(color)
 emd).Validator(SNET_ENTITY_VALIDATOR).Register()
 ```
 
