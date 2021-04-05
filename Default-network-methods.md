@@ -72,6 +72,15 @@ snet.Callback(nethook_name, function(player, arguments...))
 snet.Callback(nethook_name, function(player, arguments...))
 .Validator(function(request_id, nethook_name, player, arguments...)).Register()
 ```
+There is a built-in validator that guarantees delivery of an entity, even if it is not on the client yet. When using this validator, the entity must always be passed as the first argument.
+Example:
+```lua
+-- Client only
+snet.Callback('example_network_name', function(ply, ent, color)
+  -- Set the color for the entity on the client.
+  ent:SetColor(color)
+emd).Validator(SNET_ENTITY_VALIDATOR).Register()
+```
 
 **Automatic remove:**
 Removes a network hook after the first successful call.
