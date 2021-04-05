@@ -52,6 +52,7 @@ end
 ## Methods
 ### Registration
 **Simple registration:**
+
 ```lua
 snet.RegisterCallback(nethook_name, function(player, arguments...))
 ```
@@ -61,13 +62,19 @@ snet.Callback(nethook_name, function(player, arguments...)).Register()
 ```
 Clarification: on the client, "player" will always return the LocalPLayer().
 
+***
+
 **Checked for administrator:**
+
 ```lua
 snet.Callback(nethook_name, function(player, arguments...))
 .Protect().Register()
 ```
 
+***
+
 **Validated:**
+
 ```lua
 snet.Callback(nethook_name, function(player, arguments...))
 .Validator(function(request_id, nethook_name, player, arguments...)).Register()
@@ -83,14 +90,20 @@ snet.Callback('example_network_name', function(ply, ent, color)
 emd).Validator(SNET_ENTITY_VALIDATOR).Register()
 ```
 
+***
+
 **Automatic remove:**
+
 Removes a network hook after the first successful call.
 ```lua
 snet.Callback(nethook_name, function(player, arguments...))
 .AutoRemove().Register()
 ```
 
+***
+
 **Call period:**
+
 Sets the delay between calls to the net hook. Suitable for cases when you want to track spam by network messages from a player.
 ```lua
 snet.Callback(nethook_name, function(player, arguments...))
