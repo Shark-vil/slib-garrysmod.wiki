@@ -63,24 +63,28 @@ Clarification: on the client, "player" will always return the LocalPLayer().
 
 **Checked for administrator:**
 ```lua
-snet.Callback(nethook_name, function(player, arguments...)).Protect().Register()
+snet.Callback(nethook_name, function(player, arguments...))
+.Protect().Register()
 ```
 
 **Validated:**
 ```lua
-snet.Callback(nethook_name, function(player, arguments...)).Validator(function(request_id, nethook_name, player, arguments...)).Register()
+snet.Callback(nethook_name, function(player, arguments...))
+.Validator(function(request_id, nethook_name, player, arguments...)).Register()
 ```
 
 **Automatic remove:**
 Removes a network hook after the first successful call.
 ```lua
-snet.Callback(nethook_name, function(player, arguments...)).AutoRemove().Register()
+snet.Callback(nethook_name, function(player, arguments...))
+.AutoRemove().Register()
 ```
 
 **Call period:**
 Sets the delay between calls to the net hook. Suitable for cases when you want to track spam by network messages from a player.
 ```lua
-snet.Callback(nethook_name, function(player, arguments...)).Period(delay, limit, warning(ply, nethook_name)).Register()
+snet.Callback(nethook_name, function(player, arguments...))
+.Period(delay, limit, warning(ply, nethook_name)).Register()
 ```
 * **number** delay - sets the delay time between requests.
 * **number** limit - sets a limit on erroneous requests from a client. If the limit is reached, all subsequent requests will be rejected until the timer expires.
